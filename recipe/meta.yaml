@@ -18,7 +18,7 @@ source:
     - win-arm64-msvc.patch  # [win and arm64]
 
 build:
-  number: 0
+  number: 1
   run_exports:
     - {{ pin_subpackage(name|lower) }}
 
