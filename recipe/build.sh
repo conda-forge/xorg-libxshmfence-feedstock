@@ -27,6 +27,9 @@ configure_args=(
     --disable-silent-rules
 )
 
+# m2w64 v15 workaround: https://github.com/conda-forge/m2-binary-packages-feedstock/pull/29
+configure_args+=(--build=${CONDA_TOOLCHAIN_BUILD} --host=${CONDA_TOOLCHAIN_HOST})
+
 # On Windows we need to regenerate the configure scripts.
 if [[ "${target_platform:-}" == "win-arm64" ]]; then
     autoreconf -vfi -I "$PREFIX/share/aclocal" -I "$BUILD_PREFIX/Library/usr/share/aclocal"
